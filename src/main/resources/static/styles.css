@@ -1,0 +1,336 @@
+:root {
+    --bg-start: #f8ead8;
+    --bg-end: #f0c78b;
+    --panel: rgba(255, 250, 244, 0.92);
+    --panel-border: rgba(82, 53, 21, 0.12);
+    --text: #24160d;
+    --muted: #6e5641;
+    --accent: #c55b2c;
+    --accent-strong: #8d3813;
+    --secondary: #f1dfc6;
+    --secondary-border: #dbbe9b;
+    --shadow: 0 28px 60px rgba(64, 38, 15, 0.14);
+    --radius-xl: 30px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.85), transparent 26%),
+        linear-gradient(135deg, var(--bg-start) 0%, #f4ddbb 38%, var(--bg-end) 100%);
+}
+
+.app-shell {
+    width: min(1120px, calc(100% - 28px));
+    margin: 0 auto;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 0 40px;
+}
+
+.stage {
+    display: none;
+    width: 100%;
+    animation: rise 220ms ease;
+}
+
+.stage.is-active {
+    display: block;
+}
+
+.hero-card,
+.form-card,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.hero-card {
+    max-width: 760px;
+    text-align: center;
+    padding: 64px 48px;
+    border-radius: var(--radius-xl);
+}
+
+.kicker {
+    margin: 0 0 10px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--accent-strong);
+}
+
+.hero-card h1 {
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 5.8rem);
+    line-height: 0.9;
+}
+
+.lead,
+.card-header p,
+.panel-header p,
+#sessionStatus,
+.empty-state,
+.task-card p {
+    color: var(--muted);
+}
+
+.lead {
+    margin: 20px auto 30px;
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.form-card {
+    max-width: 520px;
+    margin: 0 auto;
+    border-radius: var(--radius-xl);
+    padding: 34px 30px;
+}
+
+.card-header,
+.panel-header {
+    margin-bottom: 20px;
+}
+
+.card-header h2,
+.dashboard-header h2,
+.panel-header h3 {
+    margin: 0;
+}
+
+.form-layout {
+    display: grid;
+    gap: 16px;
+}
+
+label {
+    display: grid;
+    gap: 8px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+    font-size: 0.94rem;
+}
+
+input,
+textarea,
+select,
+button,
+.secondary-link {
+    font: inherit;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #e0c6a3;
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.action-row,
+.split-fields,
+.dashboard-header,
+.dashboard-actions,
+.list-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.action-row {
+    justify-content: space-between;
+}
+
+.split-fields > label {
+    flex: 1;
+}
+
+button,
+.secondary-link {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 12px 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease, opacity 120ms ease, background-color 120ms ease;
+}
+
+button:hover,
+.secondary-link:hover {
+    transform: translateY(-1px);
+}
+
+.primary-action {
+    background: linear-gradient(135deg, var(--accent) 0%, #d97a40 100%);
+    color: #fff9f3;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 800;
+}
+
+.secondary-action,
+.secondary-link {
+    background: var(--secondary);
+    border-color: var(--secondary-border);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+}
+
+.dashboard {
+    width: 100%;
+}
+
+.dashboard-header {
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+}
+
+.panel {
+    border-radius: var(--radius-lg);
+    padding: 24px;
+}
+
+.list-header {
+    justify-content: space-between;
+}
+
+.empty-state {
+    padding: 30px 22px;
+    text-align: center;
+    border: 1px dashed #d6b894;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 246, 235, 0.74);
+}
+
+.task-list {
+    display: grid;
+    gap: 14px;
+}
+
+.task-card {
+    border: 1px solid #e7c7a5;
+    border-radius: 18px;
+    padding: 18px;
+    background: rgba(255, 249, 241, 0.95);
+    display: grid;
+    gap: 12px;
+}
+
+.task-card h4 {
+    margin: 0;
+    font-size: 1.08rem;
+}
+
+.badge-row,
+.task-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: #f2e1cc;
+    color: #7b451f;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.task-actions button {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    max-width: 340px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: rgba(35, 22, 12, 0.94);
+    color: #fff7ee;
+    box-shadow: 0 18px 44px rgba(24, 14, 5, 0.24);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header,
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-shell {
+        width: min(100% - 18px, 1120px);
+        padding-top: 18px;
+    }
+
+    .hero-card,
+    .form-card,
+    .panel {
+        padding: 22px 18px;
+    }
+
+    .action-row,
+    .split-fields,
+    .dashboard-actions,
+    .task-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-row > * {
+        width: 100%;
+    }
+}

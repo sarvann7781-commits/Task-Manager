@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="app-shell">
+    <section class="hero-card stage is-active" data-stage="welcome">
+        <p class="kicker">Productivity workspace</p>
+        <h1>Task Manager</h1>
+        <p class="lead">A clean local task flow: start here, create your account, log in with a valid email, then manage your tasks.</p>
+        <button id="startBtn" class="primary-action" type="button">Create Account</button>
+    </section>
+
+    <section class="form-card stage" data-stage="register">
+        <div class="card-header">
+            <p class="kicker">Step 1</p>
+            <h2>Create Account</h2>
+            <p>Enter your email and password to create your task manager account.</p>
+        </div>
+        <form id="registerForm" class="form-layout">
+            <label>
+                Email
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" placeholder="Enter password" required>
+            </label>
+            <div class="action-row">
+                <button type="button" class="secondary-action" data-nav="welcome">Back</button>
+                <button type="submit" class="primary-action">Continue</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="form-card stage" data-stage="login">
+        <div class="card-header">
+            <p class="kicker">Step 2</p>
+            <h2>Login</h2>
+            <p>If the email and password are correct, you will move to the task page.</p>
+        </div>
+        <form id="loginForm" class="form-layout">
+            <label>
+                Email
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" placeholder="Enter password" required>
+            </label>
+            <div class="action-row">
+                <button type="button" class="secondary-action" data-nav="register">Back</button>
+                <button type="submit" class="primary-action">Login</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="dashboard stage" data-stage="tasks">
+        <header class="dashboard-header">
+            <div>
+                <p class="kicker">Step 3</p>
+                <h2>Your Tasks</h2>
+                <p id="sessionStatus">Signed in</p>
+            </div>
+            <div class="dashboard-actions">
+                <button id="logoutBtn" class="secondary-action" type="button">Logout</button>
+                <a class="secondary-link" href="/swagger-ui/index.html" target="_blank" rel="noreferrer">Swagger</a>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <section class="panel">
+                <div class="panel-header">
+                    <h3>Create or Edit Task</h3>
+                    <p>Add a new task or update an existing one.</p>
+                </div>
+                <form id="taskForm" class="form-layout" autocomplete="off">
+                    <input type="hidden" name="id">
+                    <label>
+                        Title
+                        <input type="text" name="title" required>
+                    </label>
+                    <label>
+                        Description
+                        <textarea name="description" rows="5" required></textarea>
+                    </label>
+                    <div class="split-fields">
+                        <label>
+                            Status
+                            <select name="status">
+                                <option value="TODO">TODO</option>
+                                <option value="IN_PROGRESS">IN_PROGRESS</option>
+                                <option value="DONE">DONE</option>
+                            </select>
+                        </label>
+                        <label>
+                            Priority
+                            <select name="priority">
+                                <option value="LOW">LOW</option>
+                                <option value="MEDIUM">MEDIUM</option>
+                                <option value="HIGH">HIGH</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="action-row">
+                        <button id="cancelEditBtn" type="button" class="secondary-action" hidden>Cancel</button>
+                        <button id="saveTaskBtn" type="submit" class="primary-action">Save Task</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header list-header">
+                    <div>
+                        <h3>Task List</h3>
+                        <p>Your saved tasks appear here.</p>
+                    </div>
+                    <button id="refreshBtn" class="secondary-action" type="button">Refresh</button>
+                </div>
+                <div id="tasksEmpty" class="empty-state">No tasks yet. Create one to get started.</div>
+                <div id="taskList" class="task-list"></div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

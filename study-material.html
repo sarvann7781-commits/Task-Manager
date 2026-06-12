@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Project Study Material</title>
+    <style>
+        :root {
+            --ink: #1f2937;
+            --muted: #4b5563;
+            --accent: #8a3d12;
+            --accent-soft: #f4dfd0;
+            --line: #d1d5db;
+            --panel: #ffffff;
+            --bg: #f8f5f1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: var(--panel);
+            padding: 18mm 16mm;
+        }
+
+        h1, h2, h3 {
+            margin: 0 0 10px;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        h2 {
+            margin-top: 24px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--accent-soft);
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        h3 {
+            margin-top: 18px;
+            font-size: 16px;
+        }
+
+        p {
+            margin: 0 0 10px;
+        }
+
+        ul {
+            margin: 0 0 12px 18px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .hero {
+            padding: 16px 18px;
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, #fff6ef, #f5ebe1);
+            border-radius: 14px;
+        }
+
+        .hero p:last-child,
+        .box p:last-child,
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .box,
+        .callout {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: #fff;
+        }
+
+        .callout {
+            background: #fbf7f3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 14px;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 8px 9px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background: #f6efe8;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            background: #f3f4f6;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .page {
+                margin: 0;
+                width: auto;
+                min-height: auto;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <section class="hero">
+        <h1>Task Manager Project Study Material</h1>
+        <p>This document explains what was built in the project, how each part works, and the technical reasons behind the design choices. It is written as revision material, so it focuses on both implementation and explanation.</p>
+        <p class="small">Project type: Full-stack task manager using Spring Boot, MySQL, JWT authentication, and a static HTML/CSS/JavaScript frontend.</p>
+    </section>
+
+    <section class="meta">
+        <div class="box">
+            <h3>Project Summary</h3>
+            <p>Users can register, log in, receive a JWT token, and perform create, read, update, and delete operations on their own tasks.</p>
+        </div>
+        <div class="box">
+            <h3>Main Goal</h3>
+            <p>Build a secure beginner-friendly task management system with clear separation between backend logic, persistence, frontend behavior, and API documentation.</p>
+        </div>
+    </section>
+
+    <h2>1. What This Project Does</h2>
+    <ul>
+        <li>Registers new users with an email and password.</li>
+        <li>Hashes passwords before saving them to the database.</li>
+        <li>Authenticates users and returns a JWT token on successful login.</li>
+        <li>Restricts task operations to authenticated users only.</li>
+        <li>Lets each user create, view, update, and delete only their own tasks.</li>
+        <li>Provides a browser-based interface using plain HTML, CSS, and JavaScript.</li>
+        <li>Exposes Swagger UI for API testing and documentation.</li>
+    </ul>
+
+    <h2>2. Overall Architecture</h2>
+    <p>The project follows a layered Spring Boot structure. The frontend sends HTTP requests to the backend. The backend validates requests, applies business rules, talks to the database through repositories, and returns structured JSON responses.</p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Layer</th>
+            <th>Used In This Project</th>
+            <th>Why It Is Used</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Controller</td>
+            <td><code>AuthController</code>, <code>UserController</code>, <code>TaskController</code>, <code>HomeController</code></td>
+            <td>Handles HTTP requests and maps URLs to Java methods.</td>
+        </tr>
+        <tr>
+            <td>Service</td>
+            <td><code>TaskService</code></td>
+            <td>Keeps business logic separate from request handling.</td>
+        </tr>
+        <tr>
+            <td>Repository</td>
+            <td><code>UserRepository</code>, <code>TaskRepository</code></td>
+            <td>Uses Spring Data JPA to communicate with the database with less boilerplate SQL.</td>
+        </tr>
+        <tr>
+            <td>Model / Entity</td>
+            <td><code>User</code>, <code>Task</code></td>
+            <td>Represents database tables and object relationships.</td>
+        </tr>
+        <tr>
+            <td>Security</td>
+            <td><code>JwtUtil</code>, <code>JwtFilter</code>, <code>FilterConfig</code></td>
+            <td>Protects endpoints and validates authentication tokens.</td>
+        </tr>
+        <tr>
+            <td>DTO</td>
+            <td><code>UserResponse</code>, <code>TaskResponse</code>, <code>AuthResponse</code></td>
+            <td>Controls what data is returned to the client and avoids exposing raw entities unnecessarily.</td>
+        </tr>
+        <tr>
+            <td>Frontend</td>
+            <td><code>index.html</code>, <code>styles.css</code>, <code>app.js</code></td>
+            <td>Provides the user interface and connects directly to backend APIs using <code>fetch</code>.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Technologies Used and Technical Reasons</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Technology</th>
+            <th>Purpose</th>
+            <th>Why It Was Chosen</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Spring Boot</td>
+            <td>Backend framework</td>
+            <td>Speeds up development through auto-configuration, dependency injection, embedded server support, and a clean project structure.</td>
+        </tr>
+        <tr>
+            <td>Spring Web</td>
+            <td>REST API handling</td>
+            <td>Makes it easy to create endpoints with annotations such as <code>@RestController</code>, <code>@GetMapping</code>, and <code>@PostMapping</code>.</td>
+        </tr>
+        <tr>
+            <td>Spring Data JPA</td>
+            <td>Database access</td>
+            <td>Reduces manual SQL and gives repository methods like <code>findByUser</code> and <code>findByIdAndUser</code> directly from method names.</td>
+        </tr>
+        <tr>
+            <td>MySQL</td>
+            <td>Runtime database</td>
+            <td>Good fit for persistent relational data such as users and tasks, with wide industry adoption and easy local setup.</td>
+        </tr>
+        <tr>
+            <td>H2</td>
+            <td>Test database</td>
+            <td>Provides a lightweight in-memory database for tests without depending on an external MySQL server.</td>
+        </tr>
+        <tr>
+            <td>JWT</td>
+            <td>Authentication token</td>
+            <td>Allows stateless authentication, so the server does not need to store sessions for each logged-in user.</td>
+        </tr>
+        <tr>
+            <td>BCrypt</td>
+            <td>Password hashing</td>
+            <td>Passwords should never be stored as plain text. BCrypt is a standard secure hashing choice for passwords.</td>
+        </tr>
+        <tr>
+            <td>Jakarta Validation</td>
+            <td>Input validation</td>
+            <td>Prevents bad input early by validating fields like email and required values before business logic runs.</td>
+        </tr>
+        <tr>
+            <td>Springdoc OpenAPI / Swagger UI</td>
+            <td>API documentation</td>
+            <td>Helps test and understand APIs quickly from the browser, which is useful for development and study.</td>
+        </tr>
+        <tr>
+            <td>Vanilla HTML/CSS/JS</td>
+            <td>Frontend</td>
+            <td>Keeps the client simple and easy to understand for learning. No framework is required for a small app like this.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Project Structure Explanation</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Path</th>
+            <th>Meaning</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><code>src/main/java/.../controller</code></td>
+            <td>Receives API requests and returns responses.</td>
+        </tr>
+        <tr>
+            <td><code>src/main/java/.../service</code></td>
+            <td>Contains business logic for task operations.</td>
+        </tr>
+        <tr>
+            <td><code>src/main/java/.../repository</code></td>
+            <td>Database access layer using JPA repositories.</td>
+        </tr>
+        <tr>
+            <td><code>src/main/java/.../model</code></td>
+            <td>JPA entities that map to database tables.</td>
+        </tr>
+        <tr>
+            <td><code>src/main/java/.../security</code></td>
+            <td>JWT creation, validation, and request filtering.</td>
+        </tr>
+        <tr>
+            <td><code>src/main/java/.../dto</code></td>
+            <td>Response models used to shape API output.</td>
+        </tr>
+        <tr>
+            <td><code>src/main/resources/static</code></td>
+            <td>Static frontend files served directly by Spring Boot.</td>
+        </tr>
+        <tr>
+            <td><code>src/main/resources/application.properties</code></td>
+            <td>Main runtime configuration.</td>
+        </tr>
+        <tr>
+            <td><code>src/test/resources/application.properties</code></td>
+            <td>Test-only configuration using H2.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Backend Flow</h2>
+    <div class="two-col">
+        <div class="callout">
+            <h3>User Registration Flow</h3>
+            <ul>
+                <li>Frontend sends <code>POST /users/register</code> with email and password.</li>
+                <li><code>UserController</code> validates the request.</li>
+                <li>The controller checks if the email already exists.</li>
+                <li>Password is hashed with BCrypt.</li>
+                <li>User is saved through <code>UserRepository</code>.</li>
+                <li>A safe response DTO is returned.</li>
+            </ul>
+        </div>
+        <div class="callout">
+            <h3>Login Flow</h3>
+            <ul>
+                <li>Frontend sends <code>POST /auth/login</code>.</li>
+                <li><code>AuthController</code> finds the user by email.</li>
+                <li>BCrypt compares the plain password with the stored hash.</li>
+                <li>If valid, <code>JwtUtil.generateToken()</code> creates a token.</li>
+                <li>The token is returned in <code>AuthResponse</code>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="two-col">
+        <div class="callout">
+            <h3>Task Access Flow</h3>
+            <ul>
+                <li>The frontend stores the token in <code>localStorage</code>.</li>
+                <li>Future task requests attach <code>Authorization: Bearer token</code>.</li>
+                <li><code>JwtFilter</code> blocks protected routes if the token is missing or invalid.</li>
+                <li><code>TaskController</code> extracts the username from the token and loads the current user.</li>
+            </ul>
+        </div>
+        <div class="callout">
+            <h3>Task CRUD Flow</h3>
+            <ul>
+                <li>Create uses <code>POST /tasks</code>.</li>
+                <li>Read uses <code>GET /tasks</code>.</li>
+                <li>Update uses <code>PUT /tasks/{id}</code>.</li>
+                <li>Delete uses <code>DELETE /tasks/{id}</code>.</li>
+                <li>Repository methods always scope tasks to the logged-in user.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>6. Why User-Specific Task Queries Matter</h2>
+    <p>The repository contains methods like <code>findByUser(user)</code> and <code>findByIdAndUser(id, user)</code>. This is a critical security and correctness design choice.</p>
+    <ul>
+        <li>It prevents one user from accessing another user’s tasks.</li>
+        <li>It avoids relying only on the frontend for access control.</li>
+        <li>It keeps ownership checks close to the database query itself.</li>
+        <li>It makes update and delete operations safer because the record must belong to the current user.</li>
+    </ul>
+
+    <h2>7. Model Design</h2>
+    <h3>User Entity</h3>
+    <ul>
+        <li><code>@Entity</code> marks it as a JPA-managed database entity.</li>
+        <li><code>@Table(name = "users")</code> avoids possible conflicts with reserved keywords.</li>
+        <li><code>username</code> stores the email and is marked unique to avoid duplicate accounts.</li>
+        <li><code>password</code> is write-only in JSON using <code>@JsonProperty(access = WRITE_ONLY)</code>, so the hashed password is never sent back in API responses.</li>
+    </ul>
+
+    <h3>Task Entity</h3>
+    <ul>
+        <li>Contains title, description, status, and priority.</li>
+        <li><code>@NotBlank</code> is used on title and description to ensure meaningful task data.</li>
+        <li><code>@ManyToOne</code> with <code>@JoinColumn(name = "user_id")</code> links each task to one user.</li>
+        <li>This creates a clear relational model: one user can own many tasks.</li>
+    </ul>
+
+    <h2>8. Why DTOs Are Used</h2>
+    <p>This project uses response DTOs instead of returning raw entities directly in every case.</p>
+    <ul>
+        <li><code>UserResponse</code> returns only <code>id</code> and <code>email</code>.</li>
+        <li><code>AuthResponse</code> returns only the JWT token.</li>
+        <li><code>TaskResponse</code> returns task data plus a safe nested user response.</li>
+        <li>DTOs reduce accidental data leakage and keep the API contract clean.</li>
+        <li>They make future refactoring easier because the internal entity structure can change without breaking clients.</li>
+    </ul>
+
+    <h2>9. Security Design</h2>
+    <h3>JWT Usage</h3>
+    <ul>
+        <li><code>JwtUtil</code> generates a token with subject, issue time, and expiration time.</li>
+        <li>The token stores the username as the subject, which is later used to identify the logged-in user.</li>
+        <li>The expiration is set to one hour, which limits the lifetime of a stolen token.</li>
+    </ul>
+
+    <h3>Custom Filter</h3>
+    <ul>
+        <li><code>JwtFilter</code> runs for all URLs through <code>FilterConfig</code>.</li>
+        <li>Public files and public routes such as login and registration are allowed without a token.</li>
+        <li>Protected endpoints return HTTP 401 if the token is missing or invalid.</li>
+        <li>This centralizes authentication checks instead of duplicating them in every controller method.</li>
+    </ul>
+
+    <h3>Password Protection</h3>
+    <ul>
+        <li>BCrypt is used during registration to hash the password before saving it.</li>
+        <li>During login, <code>encoder.matches()</code> checks the password safely.</li>
+        <li>This is better than encryption or plain text storage because hashes are one-way.</li>
+    </ul>
+
+    <h2>10. Validation and Error Handling</h2>
+    <p>The project uses two important reliability features: validation and centralized exception handling.</p>
+    <ul>
+        <li><code>@Valid</code> triggers request validation in controllers.</li>
+        <li><code>@NotBlank</code> and <code>@Email</code> reject invalid input before processing.</li>
+        <li><code>GlobalExceptionHandler</code> converts exceptions into clean JSON responses.</li>
+        <li>Validation errors return HTTP 400 with field-level details.</li>
+        <li>Missing tasks return HTTP 404 through <code>NoSuchElementException</code>.</li>
+        <li>Login failure is returned as HTTP 401 through the runtime exception handler.</li>
+    </ul>
+
+    <h2>11. Frontend Design</h2>
+    <p>The frontend is intentionally simple and uses browser-native tools only.</p>
+    <ul>
+        <li><code>index.html</code> defines the stages: welcome, register, login, and tasks dashboard.</li>
+        <li><code>app.js</code> manages state, form handling, API requests, token storage, task rendering, and toasts.</li>
+        <li><code>styles.css</code> creates a polished interface with responsive layouts and clear actions.</li>
+    </ul>
+
+    <h3>Why Vanilla JavaScript Was Used</h3>
+    <ul>
+        <li>It avoids framework complexity for a small application.</li>
+        <li>It is easier for beginners to trace the flow from button click to API call.</li>
+        <li>The app only needs moderate UI state, so a full frontend framework would be unnecessary overhead.</li>
+    </ul>
+
+    <h3>How the Frontend Communicates with the Backend</h3>
+    <ul>
+        <li>All API calls go through the reusable <code>request()</code> function.</li>
+        <li>This function adds JSON headers, optionally adds the JWT token, parses responses, and normalizes errors.</li>
+        <li>This reduces duplicated fetch logic and improves maintainability.</li>
+    </ul>
+
+    <h2>12. Configuration Design</h2>
+    <ul>
+        <li>The main database configuration is in <code>src/main/resources/application.properties</code>.</li>
+        <li>Environment variables such as <code>DB_URL</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>, and <code>JWT_SECRET</code> are supported.</li>
+        <li>This is useful because secrets and environment-specific values should not be hardcoded permanently.</li>
+        <li><code>spring.jpa.hibernate.ddl-auto=update</code> helps during development by updating the schema automatically.</li>
+        <li>The test configuration uses H2 in MySQL compatibility mode so tests can run without a real MySQL instance.</li>
+    </ul>
+
+    <h2>13. Swagger / OpenAPI</h2>
+    <ul>
+        <li><code>OpenApiConfig</code> customizes the title, description, version, and contact information for the API docs.</li>
+        <li>Swagger UI is accessible in the browser and helps inspect endpoints quickly.</li>
+        <li>This improves learning, manual testing, and presentation quality.</li>
+    </ul>
+
+    <h2>14. Request and Response Examples</h2>
+    <h3>Register</h3>
+    <p><code>POST /users/register</code> with JSON:</p>
+    <p><code>{ "email": "user@example.com", "password": "secret123" }</code></p>
+
+    <h3>Login</h3>
+    <p><code>POST /auth/login</code> with JSON:</p>
+    <p><code>{ "email": "user@example.com", "password": "secret123" }</code></p>
+    <p>Response:</p>
+    <p><code>{ "token": "..." }</code></p>
+
+    <h3>Create Task</h3>
+    <p><code>POST /tasks</code> with header <code>Authorization: Bearer token</code> and JSON:</p>
+    <p><code>{ "title": "Study JPA", "description": "Read repository methods", "status": "TODO", "priority": "HIGH" }</code></p>
+
+    <h2>15. Strengths of the Project</h2>
+    <ul>
+        <li>Clear full-stack structure that is easy to explain in interviews or viva sessions.</li>
+        <li>Good use of authentication, hashing, validation, and DTOs.</li>
+        <li>User-specific data access is handled correctly at query level.</li>
+        <li>Frontend and backend are simple enough to study end to end.</li>
+        <li>API documentation support is already integrated.</li>
+    </ul>
+
+    <h2>16. Current Limitations and Improvement Ideas</h2>
+    <ul>
+        <li>The project uses a custom servlet filter instead of full Spring Security configuration.</li>
+        <li>JWT secret has a development fallback value, which is acceptable for local development but should be replaced in production.</li>
+        <li>Status and priority are plain strings; enums would provide stronger validation.</li>
+        <li>There is only a basic context-load test right now. More controller, service, and repository tests should be added.</li>
+        <li>The login failure currently throws a generic runtime exception; a custom exception type would be clearer.</li>
+        <li>Role-based authorization is not implemented because the app only needs single-role user access at this stage.</li>
+    </ul>
+
+    <h2>17. Interview or Viva Points</h2>
+    <ul>
+        <li>Explain the difference between authentication and authorization in this project.</li>
+        <li>Explain why BCrypt is used instead of saving plain passwords.</li>
+        <li>Explain why DTOs are safer than returning entities directly.</li>
+        <li>Explain how <code>findByIdAndUser</code> protects task ownership.</li>
+        <li>Explain why JWT supports stateless authentication.</li>
+        <li>Explain why H2 is used for tests while MySQL is used in runtime.</li>
+        <li>Explain the benefit of centralized exception handling.</li>
+    </ul>
+
+    <h2>18. Short Conclusion</h2>
+    <p>This project is a compact but complete example of a secure task management application. It demonstrates backend API development, relational data modeling, authentication with JWT, password protection with BCrypt, validation, exception handling, and frontend integration. The design choices are appropriate for a learning project because they are practical, readable, and close to real-world application structure.</p>
+</div>
+</body>
+</html>
